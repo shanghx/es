@@ -84,6 +84,26 @@ java -cp target/lucene-demo-1.0-SNAPSHOT.jar:target/dependency/* com.example.luc
 
 每次搜索会显示找到的文档数量、评分、标题和内容摘要。
 
+## 查看索引内容
+
+项目包含一个简单的索引查看工具 `IndexViewer`，可以查看索引的详细内容：
+
+```bash
+# 使用 Maven 运行
+mvn exec:java -Dexec.mainClass="com.example.lucene.IndexViewer"
+
+# 或者编译后运行
+mvn clean compile
+java -cp target/classes:$(mvn dependency:build-classpath -q -DincludeScope=compile | tail -1) com.example.lucene.IndexViewer
+```
+
+IndexViewer 会显示：
+- **索引概览**：文档总数、最大文档 ID、删除的文档数
+- **所有文档**：每个文档的字段和内容
+- **词项列表**：每个字段的前 20 个词项及其文档频率
+
+**注意**：运行 IndexViewer 前，请确保已经运行过 `SimpleLuceneDemo` 创建了索引。
+
 ## 程序说明
 
 ### 功能
